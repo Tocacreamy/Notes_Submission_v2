@@ -134,7 +134,7 @@ async function archiveNote(id: string): Promise<AppResponse<NoteData>> {
   return { error: false, data: responseJson.data };
 }
 
-async function unarchiveNote(id: string): Promise<AppResponse<NoteData>> {
+async function unarchiveNote(id: string) {
   const response = await fetchWithToken(`${BASE_URL}/notes/${id}/unarchive`, {
     method: 'POST',
   });

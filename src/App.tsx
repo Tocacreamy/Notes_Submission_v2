@@ -1,11 +1,14 @@
 
-import Login from './components/Register'
+import { Route, Routes } from 'react-router-dom'
+import Register from './components/Register'
+import Login from './components/Login'
 
 const App = () => {
   return (
-    <div>
-      <Login />
-    </div>
+    <Routes>
+      <Route path="/register" element={<Register />} />
+      <Route path="/login" element={<Login />} />
+    </Routes>
   )
 }
 

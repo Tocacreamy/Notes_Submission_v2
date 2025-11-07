@@ -1,6 +1,7 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import useRegister from "../hooks/useRegister";
 
 const UserSchema = z.object({
   name: z.string().min(1, "Nama wajib diisi"),
@@ -11,6 +12,8 @@ const UserSchema = z.object({
 type UserType = z.infer<typeof UserSchema>;
 
 const Register = () => {
+  const { registerUser, isLoading, isSuccess, error } = useRegister();
+
   const {
     register,
     handleSubmit,
@@ -20,7 +23,7 @@ const Register = () => {
   });
 
   const onSubmit: SubmitHandler<UserType> = (data) => {
-    console.log("Data formulir:", data);
+    registerUser({ name: data.name, email: data.email, password: data.password });
   };
 
   return (
@@ -40,6 +43,9 @@ const Register = () => {
 
         <button type="submit">Submit</button>
       </form>
+      {isLoading && <p>Loading...</p>}
+      {isSuccess && <p>Registration successful!</p> }
+      {error && <p>{error}</p>}
     </div>
   );
 };
