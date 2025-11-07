@@ -1,5 +1,5 @@
 import React from "react";
-import type { LoginCredentials } from "../lib/apiTypes";
+import type { LoginCredentials } from "../lib/types";
 import { login } from "../services/api";
 
 const useLogin = () => {

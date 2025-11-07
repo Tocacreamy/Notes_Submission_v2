@@ -1,6 +1,6 @@
 import React from "react";
 import { register } from "../services/api";
-import type { RegisterCredentials } from "../lib/apiTypes";
+import type { RegisterCredentials } from "../lib/types";
 
 const useRegister = () => {
   const [isLoading, setIsLoading] = React.useState(false);

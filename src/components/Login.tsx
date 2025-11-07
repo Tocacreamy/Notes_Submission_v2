@@ -1,17 +1,7 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
-import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import useLogin from "../hooks/useLogin";
-
-const LoginSchema = z.object({
-  email: z
-    .string()
-    .min(1, "Email wajib diisi")
-    .email("Format email tidak valid"),
-  password: z.string().min(8, "Password minimal 8 karakter"),
-});
-
-type LoginType = z.infer<typeof LoginSchema>;
+import { LoginSchema, type LoginCredentials } from "../lib/types";
 
 const Login = () => {
   const { isLoading, isSuccess, error, loginUser } = useLogin();
@@ -20,11 +10,11 @@ const Login = () => {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<LoginType>({
+  } = useForm<LoginCredentials>({
     resolver: zodResolver(LoginSchema),
   });
 
-  const onSubmit: SubmitHandler<LoginType> = (data) => {
+  const onSubmit: SubmitHandler<LoginCredentials> = (data) => {
     loginUser({ email: data.email, password: data.password });
   };
 

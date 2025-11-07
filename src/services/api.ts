@@ -1,16 +1,28 @@
-import type { ApiResponse, AppResponse, LoginCredentials, LoginSuccessData, RegisterCredentials, UserData, NewNote, NoteData } from '../lib/apiTypes.ts';
+import type {
+  ApiResponse,
+  AppResponse,
+  LoginCredentials,
+  LoginSuccessData,
+  RegisterCredentials,
+  UserData,
+  NewNote,
+  NoteData,
+} from "../lib/types.ts";
 
-const BASE_URL = 'https://notes-api.dicoding.dev/v1';
+const BASE_URL = "https://notes-api.dicoding.dev/v1";
 
 function getAccessToken(): string | null {
-  return localStorage.getItem('accessToken');
+  return localStorage.getItem("accessToken");
 }
 
 function putAccessToken(accessToken: string): void {
-  localStorage.setItem('accessToken', accessToken);
+  localStorage.setItem("accessToken", accessToken);
 }
 
-async function fetchWithToken(url: string, options: RequestInit = {}): Promise<Response> {
+async function fetchWithToken(
+  url: string,
+  options: RequestInit = {}
+): Promise<Response> {
   return fetch(url, {
     ...options,
     headers: {
@@ -20,18 +32,21 @@ async function fetchWithToken(url: string, options: RequestInit = {}): Promise<R
   });
 }
 
-async function login({ email, password }: LoginCredentials): Promise<AppResponse<LoginSuccessData>> {
+async function login({
+  email,
+  password,
+}: LoginCredentials): Promise<AppResponse<LoginSuccessData>> {
   const response = await fetch(`${BASE_URL}/login`, {
-    method: 'POST',
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
     body: JSON.stringify({ email, password }),
   });
 
-  const responseJson = await response.json() as ApiResponse<LoginSuccessData>;
+  const responseJson = (await response.json()) as ApiResponse<LoginSuccessData>;
 
-  if (responseJson.status !== 'success') {
+  if (responseJson.status !== "success") {
     alert(responseJson.message);
     return { error: true, data: null };
   }
@@ -39,18 +54,22 @@ async function login({ email, password }: LoginCredentials): Promise<AppResponse
   return { error: false, data: responseJson.data };
 }
 
-async function register({ name, email, password }: RegisterCredentials): Promise<{ error: boolean }> {
+async function register({
+  name,
+  email,
+  password,
+}: RegisterCredentials): Promise<{ error: boolean }> {
   const response = await fetch(`${BASE_URL}/register`, {
-    method: 'POST',
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
     body: JSON.stringify({ name, email, password }),
   });
 
-  const responseJson = await response.json() as ApiResponse<null>;
+  const responseJson = (await response.json()) as ApiResponse<null>;
 
-  if (responseJson.status !== 'success') {
+  if (responseJson.status !== "success") {
     alert(responseJson.message);
     return { error: true };
   }
@@ -60,27 +79,30 @@ async function register({ name, email, password }: RegisterCredentials): Promise
 
 async function getUserLogged(): Promise<AppResponse<UserData>> {
   const response = await fetchWithToken(`${BASE_URL}/users/me`);
-  const responseJson = await response.json() as ApiResponse<UserData>;
+  const responseJson = (await response.json()) as ApiResponse<UserData>;
 
-  if (responseJson.status !== 'success') {
+  if (responseJson.status !== "success") {
     return { error: true, data: null };
   }
 
   return { error: false, data: responseJson.data };
 }
 
-async function addNote({ title, body }: NewNote): Promise<AppResponse<NoteData>> {
+async function addNote({
+  title,
+  body,
+}: NewNote): Promise<AppResponse<NoteData>> {
   const response = await fetchWithToken(`${BASE_URL}/notes`, {
-    method: 'POST',
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
     body: JSON.stringify({ title, body }),
   });
 
-  const responseJson = await response.json() as ApiResponse<NoteData>;
+  const responseJson = (await response.json()) as ApiResponse<NoteData>;
 
-  if (responseJson.status !== 'success') {
+  if (responseJson.status !== "success") {
     return { error: true, data: null };
   }
 
@@ -89,9 +111,9 @@ async function addNote({ title, body }: NewNote): Promise<AppResponse<NoteData>>
 
 async function getActiveNotes(): Promise<AppResponse<NoteData[]>> {
   const response = await fetchWithToken(`${BASE_URL}/notes`);
-  const responseJson = await response.json() as ApiResponse<NoteData[]>;
+  const responseJson = (await response.json()) as ApiResponse<NoteData[]>;
 
-  if (responseJson.status !== 'success') {
+  if (responseJson.status !== "success") {
     return { error: true, data: null };
   }
 
@@ -100,9 +122,9 @@ async function getActiveNotes(): Promise<AppResponse<NoteData[]>> {
 
 async function getArchivedNotes(): Promise<AppResponse<NoteData[]>> {
   const response = await fetchWithToken(`${BASE_URL}/notes/archived`);
-  const responseJson = await response.json() as ApiResponse<NoteData[]>;
+  const responseJson = (await response.json()) as ApiResponse<NoteData[]>;
 
-  if (responseJson.status !== 'success') {
+  if (responseJson.status !== "success") {
     return { error: true, data: null };
   }
 
@@ -111,9 +133,9 @@ async function getArchivedNotes(): Promise<AppResponse<NoteData[]>> {
 
 async function getNote(id: string): Promise<AppResponse<NoteData>> {
   const response = await fetchWithToken(`${BASE_URL}/notes/${id}`);
-  const responseJson = await response.json() as ApiResponse<NoteData>;
+  const responseJson = (await response.json()) as ApiResponse<NoteData>;
 
-  if (responseJson.status !== 'success') {
+  if (responseJson.status !== "success") {
     return { error: true, data: null };
   }
 
@@ -122,12 +144,12 @@ async function getNote(id: string): Promise<AppResponse<NoteData>> {
 
 async function archiveNote(id: string): Promise<AppResponse<NoteData>> {
   const response = await fetchWithToken(`${BASE_URL}/notes/${id}/archive`, {
-    method: 'POST',
+    method: "POST",
   });
 
-  const responseJson = await response.json() as ApiResponse<null>;
+  const responseJson = (await response.json()) as ApiResponse<null>;
 
-  if (responseJson.status !== 'success') {
+  if (responseJson.status !== "success") {
     return { error: true, data: null };
   }
 
@@ -136,12 +158,12 @@ async function archiveNote(id: string): Promise<AppResponse<NoteData>> {
 
 async function unarchiveNote(id: string) {
   const response = await fetchWithToken(`${BASE_URL}/notes/${id}/unarchive`, {
-    method: 'POST',
+    method: "POST",
   });
 
-  const responseJson = await response.json() as ApiResponse<null>;
+  const responseJson = (await response.json()) as ApiResponse<null>;
 
-  if (responseJson.status !== 'success') {
+  if (responseJson.status !== "success") {
     return { error: true, data: null };
   }
 
@@ -150,12 +172,12 @@ async function unarchiveNote(id: string) {
 
 async function deleteNote(id: string): Promise<AppResponse<NoteData>> {
   const response = await fetchWithToken(`${BASE_URL}/notes/${id}`, {
-    method: 'DELETE',
+    method: "DELETE",
   });
 
-  const responseJson = await response.json() as ApiResponse<null>;
+  const responseJson = (await response.json()) as ApiResponse<null>;
 
-  if (responseJson.status !== 'success') {
+  if (responseJson.status !== "success") {
     return { error: true, data: null };
   }
 
