@@ -1,11 +1,11 @@
-import React from "react";
+import { useState } from "react";
 import type { LoginCredentials } from "../lib/types";
-import { login } from "../services/api";
+import { login, putAccessToken } from "../services/api";
 
 const useLogin = () => {
-  const [isLoading, setIsLoading] = React.useState(false);
-  const [isSuccess, setIsSuccess] = React.useState(false);
-  const [error, setError] = React.useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const loginUser = async ({ email, password }: LoginCredentials) => {
     try {
@@ -14,7 +14,10 @@ const useLogin = () => {
       if (result.error) {
         setError("Registration failed");
         setIsLoading(false);
-      } else {
+      }
+      
+      if (!result.error && result.data) {
+        putAccessToken(result.data.accessToken);
         setIsSuccess(true);
       }
     } catch {

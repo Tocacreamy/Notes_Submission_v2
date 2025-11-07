@@ -1,11 +1,11 @@
-import React from "react";
+import {useState} from "react";
 import { register } from "../services/api";
 import type { RegisterCredentials } from "../lib/types";
 
 const useRegister = () => {
-  const [isLoading, setIsLoading] = React.useState(false);
-  const [isSuccess, setIsSuccess] = React.useState(false);
-  const [error, setError] = React.useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const registerUser = async ({
     name,

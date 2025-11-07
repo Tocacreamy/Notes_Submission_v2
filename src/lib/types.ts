@@ -55,4 +55,5 @@ export type ApiResponse<T> = {
 export type AppResponse<T> = {
   error: boolean;
   data: T | null;
+  message?: string | null;
 };
