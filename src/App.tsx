@@ -4,6 +4,7 @@ import Login from "./components/Login";
 import ActiveNotesList from "./components/ActiveNotesList";
 import ArchiveNotesList from "./components/ArchivedNotesList";
 import CreateNotes from "./components/CreateNote";
+import NoteDetail from "./components/NoteDetail";
 
 const App = () => {
   return (
@@ -13,6 +14,7 @@ const App = () => {
       <Route path="/notes" element={<ActiveNotesList />} />
       <Route path="/notes/archived" element={<ArchiveNotesList />} />
       <Route path="/addnote" element={<CreateNotes />} />
+      <Route path="notes/:id" element={<NoteDetail/>} />
     </Routes>
   );
 };
