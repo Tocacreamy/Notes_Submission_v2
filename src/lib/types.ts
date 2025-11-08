@@ -16,6 +16,11 @@ export const RegisterSchema = z.object({
   password: z.string().min(8, "password minimal 8"),
 });
 
+export const NewNoteSchema = z.object({
+  title: z.string().min(1, "Judul wajib diisi"),
+  body: z.string().min(1, "Isi catatan wajib diisi"),
+});
+
 // Type Definitions
 
 export type LoginCredentials = z.infer<typeof LoginSchema>;
@@ -23,10 +28,7 @@ export type LoginCredentials = z.infer<typeof LoginSchema>;
 
 export type RegisterCredentials = z.infer<typeof RegisterSchema>;
 
-export type NewNote = {
-  title: string;
-  body: string;
-};
+export type NewNote = z.infer<typeof NewNoteSchema>;
 
 export type UserData = {
   id: string;

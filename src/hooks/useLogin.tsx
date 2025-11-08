@@ -13,9 +13,8 @@ const useLogin = () => {
       const result = await login({ email, password });
       if (result.error) {
         setError("Registration failed");
-        setIsLoading(false);
       }
-      
+
       if (!result.error && result.data) {
         putAccessToken(result.data.accessToken);
         setIsSuccess(true);
