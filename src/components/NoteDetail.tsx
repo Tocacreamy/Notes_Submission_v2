@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom";
 import useNoteDetail from "../hooks/useNoteDetail";
 import Loading from "./ui/Loading";
+import { formatDate } from "../utils/formatDate";
 
 const NoteDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -28,7 +29,7 @@ const NoteDetail = () => {
       </div>
       <div>
         <h1 className="text-3xl">{note.title}</h1>
-        <p>{note.createdAt}</p>
+        <p>{formatDate(new Date(note.createdAt))}</p>
         <hr />
         <p>{note.body}</p>
       </div>
