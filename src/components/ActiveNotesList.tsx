@@ -1,11 +1,11 @@
 import useActiveNotes from "../hooks/useActiveNotes";
-import { Link } from "react-router-dom";
+import Loading from "./ui/Loading";
+import NoteCard from "./ui/NoteCard";
 const ActiveNotesList = () => {
-
   const { data: notes, isLoading, error } = useActiveNotes();
 
   if (isLoading) {
-    return <div>Memuat Catatan...</div>;
+    return <Loading />;
   }
   if (error) {
     return <div>Error: {error}</div>;
@@ -16,13 +16,10 @@ const ActiveNotesList = () => {
 
   return (
     <div>
-      <h1>Catatan Aktif Saya</h1>
+      <h1 className="text-3xl">Catatan Aktif Saya</h1>
       <ul>
         {notes.map((note) => (
-          <Link to={`${note.id}`} key={note.id}>
-            <h2>{note.title}</h2>
-            <p>{note.body}</p>
-          </Link>
+          <NoteCard {...note} key={note.id}/>
         ))}
       </ul>
     </div>

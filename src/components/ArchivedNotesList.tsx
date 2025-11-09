@@ -1,10 +1,12 @@
 import useArchivedNotes from "../hooks/useArchivedNotes";
+import Loading from "./ui/Loading";
+import NoteCard from "./ui/NoteCard";
 
 const ArchiveNotesList = () => {
   const { data: notes, isLoading, error } = useArchivedNotes();
 
   if (isLoading) {
-    return <div>Memuat Catatan...</div>;
+    return <Loading/>;
   }
   if (error) {
     return <div>Error: {error}</div>;
@@ -18,10 +20,7 @@ const ArchiveNotesList = () => {
       <h1>Catatan yang diarsipkan</h1>
       <ul>
         {notes.map((note) => (
-          <li key={note.id}>
-            <h2>{note.title}</h2>
-            <p>{note.body}</p>
-          </li>
+          <NoteCard {...note} key={note.id} />
         ))}
       </ul>
     </div>

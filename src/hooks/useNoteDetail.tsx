@@ -4,7 +4,7 @@ import { type NoteData } from "../lib/types";
 
 const useNoteDetail = (id: string) => {
   const [data, setData] = useState<NoteData | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {

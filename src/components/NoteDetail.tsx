@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
 import useNoteDetail from "../hooks/useNoteDetail";
+import Loading from "./ui/Loading";
 
 const NoteDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -7,7 +8,7 @@ const NoteDetail = () => {
   const { data: note, isLoading, error } = useNoteDetail(id!);
 
   if (isLoading) {
-    return <div>Memuat catatan...</div>;
+    return <Loading />;
   }
 
   if (error) {
@@ -20,10 +21,17 @@ const NoteDetail = () => {
 
   return (
     <div>
-      <h1>{note.title}</h1>
-      <p>{note.createdAt}</p>
-      <hr />
-      <p>{note.body}</p>
+      <div>
+        <button>Kembali</button>
+        <button>{note.archived ? "Unarchive" : "Arsipkan"}</button>
+        <button>Hapus</button>
+      </div>
+      <div>
+        <h1 className="text-3xl">{note.title}</h1>
+        <p>{note.createdAt}</p>
+        <hr />
+        <p>{note.body}</p>
+      </div>
     </div>
   );
 };

@@ -3,7 +3,7 @@ import type { LoginCredentials } from "../lib/types";
 import { login, putAccessToken } from "../services/api";
 
 const useLogin = () => {
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
 

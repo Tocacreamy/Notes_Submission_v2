@@ -3,7 +3,7 @@ import type { NewNote } from "../lib/types";
 import { addNote } from "../services/api";
 
 const useCreateNote = () => {
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
 

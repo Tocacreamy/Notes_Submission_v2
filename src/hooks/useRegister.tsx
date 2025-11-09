@@ -3,7 +3,7 @@ import { register } from "../services/api";
 import type { RegisterCredentials } from "../lib/types";
 
 const useRegister = () => {
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
