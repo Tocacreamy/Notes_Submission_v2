@@ -1,5 +1,6 @@
 import useActiveNotes from "../hooks/useActiveNotes";
 import Loading from "./ui/Loading";
+import Navigation from "./ui/Navigation";
 import NoteCard from "./ui/NoteCard";
 const ActiveNotesList = () => {
   const { data: notes, isLoading, error } = useActiveNotes();
@@ -16,6 +17,7 @@ const ActiveNotesList = () => {
 
   return (
     <div>
+      <Navigation/>
       <h1 className="text-3xl">Catatan Aktif Saya</h1>
       <ul>
         {notes.map((note) => (
