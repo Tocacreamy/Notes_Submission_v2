@@ -1,13 +1,18 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import useRegister from "../hooks/useRegister";
 import { createRegisterSchema, type RegisterCredentials } from "../lib/types";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import useLanguage from "../hooks/useLanguage";
+import { register as registerApi } from "../services/api";
+import { useState } from "react";
 
 const Register = () => {
-  const { registerUser, isLoading, isSuccess, error } = useRegister();
   const { t } = useLanguage();
+  const navigate = useNavigate();
+
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [isSuccess, setIsSuccess] = useState(false);
 
   const {
     register,
@@ -17,16 +22,35 @@ const Register = () => {
     resolver: zodResolver(createRegisterSchema(t)),
   });
 
-  const onSubmit: SubmitHandler<RegisterCredentials> = (data) => {
-    registerUser({
-      name: data.name,
-      email: data.email,
-      password: data.password,
-    });
+  const onSubmit: SubmitHandler<RegisterCredentials> = async (data) => {
+    setIsLoading(true);
+    setError(null);
+    setIsSuccess(false);
+
+    try {
+      const result = await registerApi({
+        name: data.name,
+        email: data.email,
+        password: data.password,
+      });
+
+      if (result.error) {
+        setError(t("auth.registerFailed"));
+      } else {
+        setIsSuccess(true);
+        setTimeout(() => {
+          navigate("/login");
+        }, 2000);
+      }
+    } catch {
+      setError(t("auth.unexpectedError"));
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background dark:bg-background-d px-4">
+    <div className="min-h-screen flex items-center justify-center px-4">
       <div className="w-full max-w-md">
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
           <h2 className="text-3xl font-bold text-center mb-6 text-foreground dark:text-foreground-d">

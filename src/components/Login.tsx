@@ -1,13 +1,19 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import useLogin from "../hooks/useLogin";
 import { createLoginSchema, type LoginCredentials } from "../lib/types";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import useLanguage from "../hooks/useLanguage";
+import { login } from "../services/api";
+import { useAuth } from "../contexts/AuthContext";
+import { useState } from "react";
 
 const Login = () => {
-  const { isLoading, isSuccess, error, loginUser } = useLogin();
   const { t } = useLanguage();
+  const { login: authLogin } = useAuth();
+  const navigate = useNavigate();
+
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const {
     register,
@@ -17,12 +23,31 @@ const Login = () => {
     resolver: zodResolver(createLoginSchema(t)),
   });
 
-  const onSubmit: SubmitHandler<LoginCredentials> = (data) => {
-    loginUser({ email: data.email, password: data.password });
+  const onSubmit: SubmitHandler<LoginCredentials> = async (data) => {
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const result = await login({
+        email: data.email,
+        password: data.password,
+      });
+
+      if (result.error || !result.data) {
+        setError(t("auth.loginFailed"));
+      } else {
+        await authLogin(result.data.accessToken);
+        navigate("/");
+      }
+    } catch {
+      setError(t("auth.unexpectedError"));
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background dark:bg-background-d px-4">
+    <div className="min-h-screen flex items-center justify-center px-4">
       <div className="w-full max-w-md">
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
           <h2 className="text-3xl font-bold text-center mb-6 text-foreground dark:text-foreground-d">
@@ -80,11 +105,6 @@ const Login = () => {
               {isLoading ? t("auth.loading") : t("auth.loginButton")}
             </button>
 
-            {isSuccess && (
-              <p className="text-center text-green-600 dark:text-green-400 text-sm">
-                {t("auth.loginSuccess")}
-              </p>
-            )}
             {error && (
               <p className="text-center text-destruct text-sm">{error}</p>
             )}
