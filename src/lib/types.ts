@@ -1,34 +1,47 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-// ZOD Schema
+// ZOD Schema - We'll create these dynamically based on language
+export const createLoginSchema = (t: (key: string) => string) =>
+  z.object({
+    email: z
+      .string()
+      .min(1, t("validation.emailRequired"))
+      .email(t("validation.emailInvalid")),
+    password: z.string().min(8, t("validation.passwordMin")),
+  });
 
-export const LoginSchema = z.object({
-  email: z
-    .string()
-    .min(1, "Email wajib diisi")
-    .email("Format email tidak valid"),
-  password: z.string().min(8, "Password minimal 8 karakter"),
-});
+export const createRegisterSchema = (t: (key: string) => string) =>
+  z.object({
+    name: z.string().min(1, t("validation.nameRequired")),
+    email: z
+      .string()
+      .min(1, t("validation.emailRequired"))
+      .email(t("validation.emailInvalid")),
+    password: z.string().min(8, t("validation.passwordMin")),
+  });
 
-export const RegisterSchema = z.object({
-  name: z.string().min(1, "Nama wajib diisi"),
-  email: z.email("FOrmat email tidak valid"),
-  password: z.string().min(8, "password minimal 8"),
-});
-
-export const NewNoteSchema = z.object({
-  title: z.string().min(1, "Judul wajib diisi"),
-  body: z.string().min(1, "Isi catatan wajib diisi"),
-});
+export const createNewNoteSchema = (t: (key: string) => string) =>
+  z.object({
+    title: z.string().min(1, t("validation.titleRequired")),
+    body: z.string().min(1, t("validation.bodyRequired")),
+  });
 
 // Type Definitions
+export type LoginCredentials = {
+  email: string;
+  password: string;
+};
 
-export type LoginCredentials = z.infer<typeof LoginSchema>;
+export type RegisterCredentials = {
+  name: string;
+  email: string;
+  password: string;
+};
 
-
-export type RegisterCredentials = z.infer<typeof RegisterSchema>;
-
-export type NewNote = z.infer<typeof NewNoteSchema>;
+export type NewNote = {
+  title: string;
+  body: string;
+};
 
 export type UserData = {
   id: string;
@@ -49,7 +62,7 @@ export type LoginSuccessData = {
 };
 
 export type ApiResponse<T> = {
-  status: 'success' | 'fail';
+  status: "success" | "fail";
   message: string;
   data: T;
 };

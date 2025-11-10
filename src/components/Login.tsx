@@ -1,18 +1,20 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import useLogin from "../hooks/useLogin";
-import { LoginSchema, type LoginCredentials } from "../lib/types";
+import { createLoginSchema, type LoginCredentials } from "../lib/types";
 import { Link } from "react-router-dom";
+import useLanguage from "../hooks/useLanguage";
 
 const Login = () => {
   const { isLoading, isSuccess, error, loginUser } = useLogin();
+  const { t } = useLanguage();
 
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<LoginCredentials>({
-    resolver: zodResolver(LoginSchema),
+    resolver: zodResolver(createLoginSchema(t)),
   });
 
   const onSubmit: SubmitHandler<LoginCredentials> = (data) => {
@@ -24,7 +26,7 @@ const Login = () => {
       <div className="w-full max-w-md">
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
           <h2 className="text-3xl font-bold text-center mb-6 text-foreground dark:text-foreground-d">
-            Login
+            {t("auth.login")}
           </h2>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
@@ -33,14 +35,14 @@ const Login = () => {
                 htmlFor="email"
                 className="block text-sm font-medium mb-2 text-foreground dark:text-foreground-d"
               >
-                Email
+                {t("auth.email")}
               </label>
               <input
                 type="email"
                 id="email"
                 {...register("email")}
                 className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-foreground dark:text-foreground-d"
-                placeholder="Enter your email"
+                placeholder={t("auth.email")}
               />
               {errors.email && (
                 <p className="mt-1 text-sm text-destruct">
@@ -54,14 +56,14 @@ const Login = () => {
                 htmlFor="password"
                 className="block text-sm font-medium mb-2 text-foreground dark:text-foreground-d"
               >
-                Password
+                {t("auth.password")}
               </label>
               <input
                 type="password"
                 id="password"
                 {...register("password")}
                 className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-foreground dark:text-foreground-d"
-                placeholder="Enter your password"
+                placeholder={t("auth.password")}
               />
               {errors.password && (
                 <p className="mt-1 text-sm text-destruct">
@@ -75,12 +77,12 @@ const Login = () => {
               disabled={isLoading}
               className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-md transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {isLoading ? "Loading..." : "Login"}
+              {isLoading ? t("auth.loading") : t("auth.loginButton")}
             </button>
 
             {isSuccess && (
               <p className="text-center text-green-600 dark:text-green-400 text-sm">
-                Berhasil login! Redirecting...
+                {t("auth.loginSuccess")}
               </p>
             )}
             {error && (
@@ -89,12 +91,12 @@ const Login = () => {
           </form>
 
           <p className="mt-6 text-center text-sm text-gray-600 dark:text-gray-400">
-            Don't have an account?{" "}
+            {t("auth.dontHaveAccount")}{" "}
             <Link
               to="/register"
               className="text-blue-600 dark:text-blue-400 hover:underline font-medium"
             >
-              Register here
+              {t("auth.registerHere")}
             </Link>
           </p>
         </div>

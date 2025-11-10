@@ -9,11 +9,13 @@ import {
   BiLeftArrowAlt,
 } from "react-icons/bi";
 import { archiveNote, unarchiveNote, deleteNote } from "../services/api";
+import useLanguage from "../hooks/useLanguage";
 
 const NoteDetail = () => {
   const { id } = useParams<{ id: string }>();
   const { data: note, isLoading, error } = useNoteDetail(id!);
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   const handleArchive = async () => {
     if (note?.archived) {
@@ -25,7 +27,7 @@ const NoteDetail = () => {
   };
 
   const handleDelete = async () => {
-    if (window.confirm("Are you sure you want to delete this note?")) {
+    if (window.confirm(t("notes.deleteConfirm"))) {
       await deleteNote(id!);
       navigate("/");
     }
@@ -38,7 +40,9 @@ const NoteDetail = () => {
   if (error) {
     return (
       <div className="container mx-auto text-center pt-10">
-        <p className="text-destruct text-lg">Error: {error}</p>
+        <p className="text-destruct text-lg">
+          {t("common.error")}: {error}
+        </p>
       </div>
     );
   }
@@ -47,7 +51,7 @@ const NoteDetail = () => {
     return (
       <div className="container mx-auto text-center pt-10">
         <p className="text-gray-500 dark:text-gray-400 text-lg">
-          Catatan tidak ditemukan.
+          {t("notes.noteNotFound")}
         </p>
       </div>
     );
@@ -60,6 +64,7 @@ const NoteDetail = () => {
           <Link
             className="h-10 w-10 rounded-full flex cursor-pointer text-gray-400 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
             to="/"
+            title={t("actions.back")}
           >
             <BiLeftArrowAlt className="w-6 h-6 m-auto" />
           </Link>
@@ -68,7 +73,9 @@ const NoteDetail = () => {
             <button
               onClick={handleArchive}
               className="h-10 w-10 rounded-full cursor-pointer text-gray-400 hover:bg-orange-100 dark:hover:bg-orange-900 hover:text-orange-600 dark:hover:text-orange-400 transition-colors"
-              title={note.archived ? "Unarchive" : "Archive"}
+              title={
+                note.archived ? t("actions.unarchive") : t("actions.archive")
+              }
             >
               {note.archived ? (
                 <BiArchiveOut className="w-6 h-6 m-auto" />
@@ -80,7 +87,7 @@ const NoteDetail = () => {
             <button
               onClick={handleDelete}
               className="h-10 w-10 rounded-full cursor-pointer text-gray-400 hover:bg-red-100 dark:hover:bg-red-900 hover:text-red-600 dark:hover:text-red-400 transition-colors"
-              title="Delete"
+              title={t("actions.delete")}
             >
               <BiTrash className="w-6 h-6 m-auto" />
             </button>

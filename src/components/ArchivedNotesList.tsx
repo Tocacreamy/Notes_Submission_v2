@@ -2,9 +2,11 @@ import useArchivedNotes from "../hooks/useArchivedNotes";
 import Loading from "./ui/Loading";
 import NoteCard from "./ui/NoteCard";
 import { LuArchive } from "react-icons/lu";
+import useLanguage from "../hooks/useLanguage";
 
 const ArchiveNotesList = () => {
   const { data: notes, isLoading, error } = useArchivedNotes();
+  const { t } = useLanguage();
 
   if (isLoading) {
     return <Loading />;
@@ -13,7 +15,9 @@ const ArchiveNotesList = () => {
   if (error) {
     return (
       <div className="container mx-auto text-center pt-10">
-        <p className="text-destruct text-lg">Error: {error}</p>
+        <p className="text-destruct text-lg">
+          {t("common.error")}: {error}
+        </p>
       </div>
     );
   }
@@ -23,7 +27,7 @@ const ArchiveNotesList = () => {
       <div className="flex items-center gap-3 mb-6">
         <LuArchive className="w-8 h-8 text-orange-500" />
         <h1 className="text-3xl font-bold text-foreground dark:text-foreground-d">
-          Archived Notes
+          {t("notes.archivedNotes")}
         </h1>
       </div>
 
@@ -31,7 +35,7 @@ const ArchiveNotesList = () => {
         <div className="text-center py-16">
           <LuArchive className="w-16 h-16 mx-auto text-gray-400 dark:text-gray-600 mb-4" />
           <p className="text-gray-500 dark:text-gray-400 text-lg">
-            Tidak ada catatan yang diarsipkan.
+            {t("notes.noArchivedNotes")}
           </p>
         </div>
       ) : (

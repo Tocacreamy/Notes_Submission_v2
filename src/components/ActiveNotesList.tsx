@@ -5,9 +5,11 @@ import SearchBar from "./ui/SearchBar";
 import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { LuStickyNote } from "react-icons/lu";
+import useLanguage from "../hooks/useLanguage";
 
 const ActiveNotesList = () => {
   const { data: notes, isLoading, error } = useActiveNotes();
+  const { t } = useLanguage();
 
   const [searchParams, setSearchParams] = useSearchParams();
   const searchQuery = searchParams.get("search") || "";
@@ -36,7 +38,9 @@ const ActiveNotesList = () => {
   if (error) {
     return (
       <div className="container mx-auto text-center pt-10">
-        <p className="text-destruct text-lg">Error: {error}</p>
+        <p className="text-destruct text-lg">
+          {t("common.error")}: {error}
+        </p>
       </div>
     );
   }
@@ -51,7 +55,7 @@ const ActiveNotesList = () => {
       <div className="flex items-center gap-3 mb-6">
         <LuStickyNote className="w-8 h-8 text-blue-500" />
         <h1 className="text-3xl font-bold text-foreground dark:text-foreground-d">
-          Catatan Aktif
+          {t("notes.activeNotes")}
         </h1>
       </div>
 
@@ -59,14 +63,14 @@ const ActiveNotesList = () => {
         <div className="text-center py-16">
           <LuStickyNote className="w-16 h-16 mx-auto text-gray-400 dark:text-gray-600 mb-4" />
           <p className="text-gray-500 dark:text-gray-400 text-lg">
-            Tidak ada catatan aktif.
+            {t("notes.noActiveNotes")}
           </p>
         </div>
       ) : filteredNotes.length === 0 ? (
         <div className="text-center py-16">
           <LuStickyNote className="w-16 h-16 mx-auto text-gray-400 dark:text-gray-600 mb-4" />
           <p className="text-gray-500 dark:text-gray-400 text-lg">
-            Tidak ada catatan yang cocok dengan "{searchQuery}".
+            {t("notes.noSearchResults", { query: searchQuery })}
           </p>
         </div>
       ) : (

@@ -13,7 +13,6 @@ const BASE_URL = "https://notes-api.dicoding.dev/v1";
 
 function getAccessToken(): string | null {
   const token = localStorage.getItem("accessToken");
-  console.log("Mencoba mengambil token:", token);
   return token;
 }
 

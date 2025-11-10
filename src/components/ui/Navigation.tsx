@@ -7,12 +7,15 @@ import {
   LuStickyNote,
   LuSun,
   LuMoon,
+  LuLanguages,
 } from "react-icons/lu";
 import useTheme from "../../hooks/useTheme";
+import useLanguage from "../../hooks/useLanguage";
 
 const NavBar = () => {
   const [isOpen, setIsOpen] = React.useState(false);
   const { theme, toggleTheme } = useTheme();
+  const { language, toggleLanguage, t } = useLanguage();
 
   const mobileButton = () => {
     setIsOpen(!isOpen);
@@ -25,10 +28,20 @@ const NavBar = () => {
           to="/"
           className="text-3xl font-bold text-foreground dark:text-foreground-d"
         >
-          Notes App
+          {t("nav.appName")}
         </Link>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
+          <button
+            onClick={toggleLanguage}
+            className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 text-foreground dark:text-foreground-d transition-colors flex items-center gap-1"
+            aria-label="Toggle language"
+            title={`Switch to ${language === "id" ? "English" : "Bahasa"}`}
+          >
+            <LuLanguages className="w-5 h-5" />
+            <span className="text-sm font-medium uppercase">{language}</span>
+          </button>
+
           <button
             onClick={toggleTheme}
             className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 text-foreground dark:text-foreground-d transition-colors"
@@ -58,7 +71,7 @@ const NavBar = () => {
               onClick={mobileButton}
             >
               <LuStickyNote className="w-5 h-5 mr-2" />
-              <h3 className="md:hidden">Notes</h3>
+              <h3 className="md:hidden">{t("nav.notes")}</h3>
             </Link>
           </li>
           <li className="hover:bg-destruct md:hover:bg-transparent md:hover:text-blue-500 md:dark:hover:text-blue-400">
@@ -68,7 +81,7 @@ const NavBar = () => {
               onClick={mobileButton}
             >
               <LuNotebookPen className="w-5 h-5 mr-2" />
-              <h3 className="md:hidden">Add Note</h3>
+              <h3 className="md:hidden">{t("nav.addNote")}</h3>
             </Link>
           </li>
           <li className="hover:bg-destruct md:hover:bg-transparent md:hover:text-blue-500 md:dark:hover:text-blue-400">
@@ -78,7 +91,7 @@ const NavBar = () => {
               onClick={mobileButton}
             >
               <LuArchive className="w-5 h-5 mr-2" />
-              <h3 className="md:hidden">Archive</h3>
+              <h3 className="md:hidden">{t("nav.archive")}</h3>
             </Link>
           </li>
         </ul>
