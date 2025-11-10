@@ -3,16 +3,19 @@ import type { LoginCredentials } from "../lib/types";
 import { login, putAccessToken } from "../services/api";
 
 const useLogin = () => {
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false); 
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const loginUser = async ({ email, password }: LoginCredentials) => {
+    setIsLoading(true);
+    setError(null);
+    setIsSuccess(false);
+
     try {
-      setIsLoading(true);
       const result = await login({ email, password });
       if (result.error) {
-        setError("Registration failed");
+        setError("Login failed");
       }
 
       if (!result.error && result.data) {

@@ -3,11 +3,15 @@ import type { NewNote } from "../lib/types";
 import { addNote } from "../services/api";
 
 const useCreateNote = () => {
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false); 
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const addNewNote = async ({ title, body }: NewNote) => {
+    setIsLoading(true); 
+    setError(null); 
+    setIsSuccess(false); 
+
     try {
       const result = await addNote({ title, body });
 
