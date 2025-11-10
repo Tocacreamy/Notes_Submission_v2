@@ -2,6 +2,7 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import useLogin from "../hooks/useLogin";
 import { LoginSchema, type LoginCredentials } from "../lib/types";
+import { Link } from "react-router-dom";
 
 const Login = () => {
   const { isLoading, isSuccess, error, loginUser } = useLogin();
@@ -19,20 +20,86 @@ const Login = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)}>
-      <label htmlFor="email">Email</label>
-      <input type="email" id="email" {...register("email")} />
-      <p>{errors.email?.message}</p>
+    <div className="min-h-screen flex items-center justify-center bg-background dark:bg-background-d px-4">
+      <div className="w-full max-w-md">
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
+          <h2 className="text-3xl font-bold text-center mb-6 text-foreground dark:text-foreground-d">
+            Login
+          </h2>
 
-      <label htmlFor="password">Password</label>
-      <input type="password" id="password" {...register("password")} />
-      <p>{errors.password?.message}</p>
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+            <div>
+              <label
+                htmlFor="email"
+                className="block text-sm font-medium mb-2 text-foreground dark:text-foreground-d"
+              >
+                Email
+              </label>
+              <input
+                type="email"
+                id="email"
+                {...register("email")}
+                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-foreground dark:text-foreground-d"
+                placeholder="Enter your email"
+              />
+              {errors.email && (
+                <p className="mt-1 text-sm text-destruct">
+                  {errors.email.message}
+                </p>
+              )}
+            </div>
 
-      <button type="submit">Login</button>
-      {isLoading && <p>Loading..</p>}
-      {isSuccess && <p>Berhasil login</p>}
-      {error && <p>{error}</p>}
-    </form>
+            <div>
+              <label
+                htmlFor="password"
+                className="block text-sm font-medium mb-2 text-foreground dark:text-foreground-d"
+              >
+                Password
+              </label>
+              <input
+                type="password"
+                id="password"
+                {...register("password")}
+                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-foreground dark:text-foreground-d"
+                placeholder="Enter your password"
+              />
+              {errors.password && (
+                <p className="mt-1 text-sm text-destruct">
+                  {errors.password.message}
+                </p>
+              )}
+            </div>
+
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-md transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {isLoading ? "Loading..." : "Login"}
+            </button>
+
+            {isSuccess && (
+              <p className="text-center text-green-600 dark:text-green-400 text-sm">
+                Berhasil login! Redirecting...
+              </p>
+            )}
+            {error && (
+              <p className="text-center text-destruct text-sm">{error}</p>
+            )}
+          </form>
+
+          <p className="mt-6 text-center text-sm text-gray-600 dark:text-gray-400">
+            Don't have an account?{" "}
+            <Link
+              to="/register"
+              className="text-blue-600 dark:text-blue-400 hover:underline font-medium"
+            >
+              Register here
+            </Link>
+          </p>
+        </div>
+      </div>
+    </div>
   );
 };
 
