@@ -2,7 +2,7 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { createLoginSchema, type LoginCredentials } from "../lib/types";
 import { Link, useNavigate } from "react-router-dom";
-import useLanguage from "../hooks/useLanguage";
+import { useLanguage } from "../contexts/LanguageContext";
 import { login } from "../services/api";
 import { useAuth } from "../contexts/AuthContext";
 import { useState } from "react";

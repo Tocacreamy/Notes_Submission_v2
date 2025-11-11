@@ -4,7 +4,7 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import useCreateNote from "../hooks/useCreateNote";
 import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
-import useLanguage from "../hooks/useLanguage";
+import { useLanguage } from "../contexts/LanguageContext";
 
 const CreateNotes = () => {
   const { isLoading, isSuccess, error, addNewNote } = useCreateNote();

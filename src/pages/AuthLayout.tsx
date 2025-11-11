@@ -1,6 +1,6 @@
 import { Outlet } from "react-router-dom";
-import useTheme from "../hooks/useTheme";
-import useLanguage from "../hooks/useLanguage";
+import { useTheme } from "../contexts/ThemeContext";
+import { useLanguage } from "../contexts/LanguageContext";
 import { LuSun, LuMoon, LuLanguages } from "react-icons/lu";
 
 const AuthLayout = () => {

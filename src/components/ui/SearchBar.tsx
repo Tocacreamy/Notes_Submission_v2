@@ -1,6 +1,6 @@
 import React from "react";
 import { LuSearch } from "react-icons/lu";
-import useLanguage from "../../hooks/useLanguage";
+import { useLanguage } from "../../contexts/LanguageContext";
 
 const SearchBar = ({
   searchQuery,

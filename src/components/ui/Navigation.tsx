@@ -10,8 +10,8 @@ import {
   LuLanguages,
   LuLogOut,
 } from "react-icons/lu";
-import useTheme from "../../hooks/useTheme";
-import useLanguage from "../../hooks/useLanguage";
+import { useTheme } from "../../contexts/ThemeContext";
+import { useLanguage } from "../../contexts/LanguageContext";
 import { useAuth } from "../../contexts/AuthContext";
 
 const NavBar = () => {

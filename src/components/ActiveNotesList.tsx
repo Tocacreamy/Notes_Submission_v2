@@ -5,7 +5,7 @@ import SearchBar from "./ui/SearchBar";
 import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { LuStickyNote } from "react-icons/lu";
-import useLanguage from "../hooks/useLanguage";
+import { useLanguage } from "../contexts/LanguageContext";
 
 const ActiveNotesList = () => {
   const { data: notes, isLoading, error } = useActiveNotes();

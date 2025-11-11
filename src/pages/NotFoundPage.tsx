@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { BiError } from "react-icons/bi";
-import useLanguage from "../hooks/useLanguage";
+import { useLanguage } from "../contexts/LanguageContext";
 
 const NotFoundPage = () => {
   const { t } = useLanguage();

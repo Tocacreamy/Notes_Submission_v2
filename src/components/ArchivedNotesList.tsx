@@ -2,7 +2,7 @@ import useArchivedNotes from "../hooks/useArchivedNotes";
 import Loading from "./ui/Loading";
 import NoteCard from "./ui/NoteCard";
 import { LuArchive } from "react-icons/lu";
-import useLanguage from "../hooks/useLanguage";
+import { useLanguage } from "../contexts/LanguageContext";
 
 const ArchiveNotesList = () => {
   const { data: notes, isLoading, error } = useArchivedNotes();

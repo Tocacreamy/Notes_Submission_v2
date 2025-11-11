@@ -9,7 +9,7 @@ import {
   BiLeftArrowAlt,
 } from "react-icons/bi";
 import { archiveNote, unarchiveNote, deleteNote } from "../services/api";
-import useLanguage from "../hooks/useLanguage";
+import { useLanguage } from "../contexts/LanguageContext";
 
 const NoteDetail = () => {
   const { id } = useParams<{ id: string }>();

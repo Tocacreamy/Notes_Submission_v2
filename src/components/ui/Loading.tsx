@@ -1,4 +1,4 @@
-import useLanguage from "../../hooks/useLanguage";
+import { useLanguage } from "../../contexts/LanguageContext";
 
 const Loading = () => {
   const { t } = useLanguage();

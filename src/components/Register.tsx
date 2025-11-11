@@ -2,7 +2,7 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { createRegisterSchema, type RegisterCredentials } from "../lib/types";
 import { Link, useNavigate } from "react-router-dom";
-import useLanguage from "../hooks/useLanguage";
+import { useLanguage } from "../contexts/LanguageContext";
 import { register as registerApi } from "../services/api";
 import { useState } from "react";
 
